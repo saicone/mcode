@@ -97,10 +97,6 @@ public class InputContext<SenderT> {
         return (T) getArgumentInput(obj).getRightOrLeft();
     }
 
-    public <T> T getArgument(@NotNull Object obj, @NotNull Object type) {
-        return getArgument(obj, Types.of(type));
-    }
-
     @SuppressWarnings("unchecked")
     public <T> T getArgument(@NotNull Object obj, @NotNull Class<T> type) {
         if (type == String.class) {
@@ -110,11 +106,11 @@ public class InputContext<SenderT> {
             }
             return (T) input.getLeft();
         }
-        return getArgument(obj, Types.of(type));
+        return getArgument(obj, Types.getOrDefault(type));
     }
 
     public <T> T getArgument(@NotNull Object obj, @NotNull TypeParser<T> parser) {
-        return parser.parse(getArgumentInput(obj).getRightOrLeft());
+        return parser.parseOrThrow(getArgumentInput(obj).getRightOrLeft());
     }
 
     public Dual<String, Object> getArgumentInput(@NotNull Object obj) {

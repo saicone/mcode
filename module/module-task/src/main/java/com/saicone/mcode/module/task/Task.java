@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Task {
 
-    private static Scheduler<Object> SCHEDULER = null;
+    static Scheduler<Object> SCHEDULER = null;
     private static final Map<String, TaskTimer<Object>> TIMERS = new HashMap<>();
 
     Task() {

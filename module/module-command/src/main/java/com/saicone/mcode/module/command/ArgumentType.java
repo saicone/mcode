@@ -1,5 +1,7 @@
 package com.saicone.mcode.module.command;
 
+import com.saicone.types.TypeParser;
+import com.saicone.types.Types;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -55,6 +57,7 @@ public enum ArgumentType {
     public static final ArgumentType[] VALUES = values();
 
     private final Class<?> type;
+    private TypeParser<?> parser;
 
     ArgumentType() {
         this(null);
@@ -62,11 +65,23 @@ public enum ArgumentType {
 
     ArgumentType(@Nullable Class<?> type) {
         this.type = type;
+        if (type != null) {
+            this.parser = Types.getOrNull(type);
+        }
     }
 
     @Nullable
     public Class<?> getType() {
         return type;
+    }
+
+    @Nullable
+    public TypeParser<?> getParser() {
+        return parser;
+    }
+
+    public void setParser(@Nullable TypeParser<?> parser) {
+        this.parser = parser;
     }
 
     @Nullable

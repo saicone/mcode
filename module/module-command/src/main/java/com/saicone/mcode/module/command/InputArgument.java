@@ -21,11 +21,12 @@ public class InputArgument<SenderT, T> extends Argument<SenderT, T, InputArgumen
     }
 
     @NotNull
+    @SuppressWarnings("unchecked")
     public static <SenderT, T> InputArgument<SenderT, T> of(@NotNull String name, @NotNull ArgumentType type) {
-        if (!Types.contains(type)) {
+        if (type.getParser() == null) {
             throw new IllegalArgumentException("There's no type parser for argument type " + type.name());
         }
-        final InputArgument<SenderT, T> argument = of(name, type, Types.of(type));
+        final InputArgument<SenderT, T> argument = of(name, type, (TypeParser<T>) type.getParser());
         switch (type) {
             case GREEDY_STRING:
             case ENTITIES:
@@ -47,7 +48,7 @@ public class InputArgument<SenderT, T> extends Argument<SenderT, T, InputArgumen
         if (!Types.contains(type)) {
             throw new IllegalArgumentException("There's no type parser for class " + type.getName() + ", consider adding your own parser");
         }
-        return of(name, Types.of(type));
+        return of(name, Types.getOrDefault(type));
     }
 
     @NotNull
@@ -120,7 +121,7 @@ public class InputArgument<SenderT, T> extends Argument<SenderT, T, InputArgumen
     @Override
     public @Nullable T parse(@NotNull String s) {
         if (typeParser != null) {
-            return typeParser.parse(s);
+            return typeParser.parseOrThrow(s);
         }
         return null;
     }
